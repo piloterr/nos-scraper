@@ -15,7 +15,7 @@ import (
 
 func main() {
 	params := url.Values{}
-	params.Set("query", "https://nos.nl/artikel/2642570-verstappen-wint-seizoensfinale-in-abu-dhabi-dankzij-inhaalactie-in-voorlaatste-ronde")
+	params.Set("query", "https://nos.nl/artikel/2645577-zeker-twee-doden-na-instorten-wooncomplex-in-leverkusen-ravage-in-woonwijk")
 
 	req, _ := http.NewRequest("GET", "https://api.piloterr.com/v2/nos/article?"+params.Encode(), nil)
 	req.Header.Set("x-api-key", os.Getenv("PILOTERR_API_KEY"))

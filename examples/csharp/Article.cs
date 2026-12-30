@@ -10,7 +10,7 @@ using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(120) };
 http.DefaultRequestHeaders.Add("x-api-key", apiKey);
 
 var query =
-    "query=" + Uri.EscapeDataString("https://nos.nl/artikel/2642570-verstappen-wint-seizoensfinale-in-abu-dhabi-dankzij-inhaalactie-in-voorlaatste-ronde");
+    "query=" + Uri.EscapeDataString("https://nos.nl/artikel/2645577-zeker-twee-doden-na-instorten-wooncomplex-in-leverkusen-ravage-in-woonwijk");
 
 var response = await http.GetAsync("https://api.piloterr.com/v2/nos/article?" + query);
 var body = await response.Content.ReadAsStringAsync();

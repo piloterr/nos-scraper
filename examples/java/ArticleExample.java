@@ -14,7 +14,7 @@ public class ArticleExample {
     }
 
     public static void main(String[] args) throws Exception {
-        String query = "query=" + enc("https://nos.nl/artikel/2642570-verstappen-wint-seizoensfinale-in-abu-dhabi-dankzij-inhaalactie-in-voorlaatste-ronde");
+        String query = "query=" + enc("https://nos.nl/artikel/2645577-zeker-twee-doden-na-instorten-wooncomplex-in-leverkusen-ravage-in-woonwijk");
 
         HttpRequest request = HttpRequest.newBuilder()
             .uri(URI.create("https://api.piloterr.com/v2/nos/article?" + query))

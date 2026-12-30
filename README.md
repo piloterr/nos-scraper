@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="NOS Scraper API by Piloterr – scrape NOS data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nos-scraper"><img src="images/banner.png" alt="NOS Scraper API by Piloterr – scrape NOS data as JSON" width="100%"></a>
 </p>
 
 # NOS Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=nos-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr NOS Scraper API** lets you extract public data from NOS as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **NOS Article API** — Read one NOS story: headline, byline, timestamps, and paragraphs.
-- **NOS Search API** — List NOS stories from the front page, a section URL, or a keyword.
+- **NOS Article API** — Get the headline, summary, byline, dates, section, image and body paragraphs of a NOS news article from its URL, for monitoring or text analysis.
+- **NOS Search API** — List NOS news stories from the front page or a section page, or filter the front page by keyword, to get titles, URLs and images for monitoring.
 
 Use it for media monitoring, news aggregation, sentiment analysis, market intelligence or grounding LLM answers with fresh articles.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [NOS Article API](#nos-article-api) | `/v2/nos/article` | 100 | Read one NOS story |
-| [NOS Search API](#nos-search-api) | `/v2/nos/search` | 100 | List NOS stories from the front page, a section URL, or a keyword. |
+| [NOS Article API](#nos-article-api) | `/v2/nos/article` | 100 | Get the headline, summary, byline, dates, section, image and body paragraphs of a NOS news article from its URL, for monitoring or text analysis. |
+| [NOS Search API](#nos-search-api) | `/v2/nos/search` | 100 | List NOS news stories from the front page or a section page, or filter the front page by keyword, to get titles, URLs and images for monitoring. |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for media monitoring, news aggregation, sentiment analysis, market intell
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=nos-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## NOS Article API
 
-Read one NOS story: headline, byline, timestamps, and paragraphs.
+Get the headline, summary, byline, dates, section, image and body paragraphs of a NOS news article from its URL, for monitoring or text analysis.
 
 `GET | POST https://api.piloterr.com/v2/nos/article` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,7 +55,7 @@ Read one NOS story: headline, byline, timestamps, and paragraphs.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | NOS article URL from search. |
+| `query` | string | ✅ | URL of a story on nos.nl, or its path starting with a slash. |
 
 ### Python example
 
@@ -68,7 +68,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/nos/article",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://nos.nl/artikel/2642570-verstappen-wint-seizoensfinale-in-abu-dhabi-dankzij-inhaalactie-in-voorlaatste-ronde",
+        "query": "https://nos.nl/artikel/2645577-zeker-twee-doden-na-instorten-wooncomplex-in-leverkusen-ravage-in-woonwijk",
     },
     timeout=120,
 )
@@ -88,12 +88,13 @@ type NosArticle = {
   section?: string;
   image_url?: string;
   paragraphs?: string[];
+  updated_at?: string;
   description?: string;
   published_at?: string;
 };
 
 const params = new URLSearchParams({
-  "query": "https://nos.nl/artikel/2642570-verstappen-wint-seizoensfinale-in-abu-dhabi-dankzij-inhaalactie-in-voorlaatste-ronde",
+  "query": "https://nos.nl/artikel/2645577-zeker-twee-doden-na-instorten-wooncomplex-in-leverkusen-ravage-in-woonwijk",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/nos/article?${params}`, {
@@ -114,7 +115,7 @@ POST https://api.piloterr.com/v2/nos/article
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://nos.nl/artikel/2642570-verstappen-wint-seizoensfinale-in-abu-dhabi-dankzij-inhaalactie-in-voorlaatste-ronde"}
+{"query": "https://nos.nl/artikel/2645577-zeker-twee-doden-na-instorten-wooncomplex-in-leverkusen-ravage-in-woonwijk"}
 ```
 </details>
 
@@ -124,19 +125,20 @@ Example response from the API reference, abridged — real values depend on the 
 
 ```json
 {
-  "url": "https://nos.nl/artikel/2642570-verstappen-wint-seizoensfinale-in-abu-dhabi-dankzij-inhaalactie-in-voorlaatste-ronde",
-  "title": "Verstappen wint seizoensfinale in Abu Dhabi dankzij inhaalactie in voorlaatste ronde",
+  "url": "https://nos.nl/artikel/2645577-zeker-twee-doden-na-instorten-wooncomplex-in-leverkusen-ravage-in-woonwijk",
+  "title": "Zeker twee doden na instorten wooncomplex in Leverkusen, ravage in woonwijk",
   "authors": [
     "example"
   ],
-  "section": "Autosport",
-  "image_url": "https://images.cdn.nos.nl/3/5/T/T/i/N/SwNuRrnwQ4u5mRnipn9yiskC8g1tLjfnhW7QbkQ/4x840x2000x1125-2000x1125.webp",
+  "section": "Buitenland",
+  "image_url": "https://images.cdn.nos.nl/5/H/S/Q/4/E/CUh2A6kghX5cWaDqLacTJin6GHzv3vwSJ4dzxFv/8x420x3984x2241-3840x2160.webp",
   "paragraphs": [
-    "Max Verstappen heeft het seizoen op de best mogelijke wijze afgesloten door de Grand Prix van Abu Dhabi te winnen. De Nederlander troefde…",
-    "Bij Verstappen kwamen na afloop alle emoties los. Hij heeft een emotionele week achter de rug met de aankondiging van de zwangerschap van…"
+    "In de Duitse stad Leverkusen is vannacht een appartementencomplex ingestort. Daarbij zijn zeker twee doden gevallen. Hun lichamen zijn ur…",
+    "Volgens binnenlandminister Reul van de deelstaat Noordrijn-Westfalen stortte het gebouw van vier verdiepingen in na een explosie op de bo…"
   ],
-  "description": "De Nederlander haalt in de een-na-laatste ronde McLaren-coureur Oscar Piastri. Voor de Nederlander is het zijn vijfde overwinning in dit …",
-  "published_at": "2026-12-06T15:33:08+01:00"
+  "updated_at": "2026-12-28T15:47:16+01:00",
+  "description": "Op beelden is de totale verwoesting van het gebouw te zien. Alle vier de verdiepingen zijn ingestort na meldingen uit de buurt over explo…",
+  "published_at": "2026-12-28T07:44:48+01:00"
 }
 ```
 
@@ -144,18 +146,19 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `url` | string |  |
-| `title` | string |  |
-| `authors` | string[] |  |
-| `section` | string |  |
-| `image_url` | string |  |
-| `paragraphs` | string[] |  |
-| `description` | string |  |
-| `published_at` | string |  |
+| `url` | string | URL of the article. |
+| `title` | string | Headline of the article. |
+| `authors` | string[] | Byline: names or editorial desks. |
+| `section` | string | Section of the story, such as Buitenland or Binnenland. |
+| `image_url` | string | URL of the main image. |
+| `paragraphs` | string[] | Body text in reading order, one string per paragraph. |
+| `updated_at` | string | Date and time of the last update, ISO 8601. |
+| `description` | string | Summary published with the article. |
+| `published_at` | string | Publication date and time, ISO 8601. |
 
 ## NOS Search API
 
-List NOS stories from the front page, a section URL, or a keyword.
+List NOS news stories from the front page or a section page, or filter the front page by keyword, to get titles, URLs and images for monitoring.
 
 `GET | POST https://api.piloterr.com/v2/nos/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -163,8 +166,8 @@ List NOS stories from the front page, a section URL, or a keyword.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | — | Keyword, a NOS URL, or empty for the front page. |
-| `page` | number | — | Page number. Starts at 1. |
+| `query` | string | — | Empty for the front page, a full nos.nl URL, or a keyword that filters the front-page titles. |
+| `page` | number | — | Slice of 20 cards, starting at 1. |
 
 ### Python example
 
@@ -177,7 +180,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/nos/search",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://nos.nl",
+        "query": "cuba",
     },
     timeout=120,
 )
@@ -206,7 +209,7 @@ type NosSearch = {
 };
 
 const params = new URLSearchParams({
-  "query": "https://nos.nl",
+  "query": "cuba",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/nos/search?${params}`, {
@@ -227,7 +230,7 @@ POST https://api.piloterr.com/v2/nos/search
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://nos.nl"}
+{"query": "cuba"}
 ```
 </details>
 
@@ -239,9 +242,14 @@ Example response from the API reference, abridged — real values depend on the 
 {
   "results": [
     {
-      "url": "https://nos.nl/artikel/2642570-verstappen-wint-seizoensfinale-in-abu-dhabi-dankzij-inhaalactie-in-voorlaatste-ronde",
-      "title": "Verstappen wint seizoensfinale in Abu Dhabi dankzij inhaalactie in voorlaatste ronde",
-      "image_url": "https://images.cdn.nos.nl/3/5/T/T/i/N/SwNuRrnwQ4u5mRnipn9yiskC8g1tLjfnhW7QbkQ/4x840x2000x1125-2000x1125.webp"
+      "url": "https://nos.nl/artikel/2645627-europese-landen-rusland-en-china-kritisch-op-aanval-cuba",
+      "title": "Europese landen, Rusland en China kritisch op aanval Cuba",
+      "image_url": "https://images.cdn.nos.nl/1/9/9/5/V/1/AxiWRRkBoqcbXShFtcgexitSCr3jLpnB8xtuS7K/224x1x3552x2664-960x720.webp"
+    },
+    {
+      "url": "https://nos.nl/collectie/14009/artikel/2592309-amerikaanse-aanval-op-cuba-voor-veel-latijns-amerikanen-een-deja-vu",
+      "title": "Amerikaanse aanval op Cuba voor veel Latijns-Amerikanen een déjà vu",
+      "image_url": "https://images.cdn.nos.nl/5/q/y/h/c/x/VgACiECwvBnAcXjyRKHVBJNe4XkHpfkz5AdQ6R/34x1x1928x1446-768x576.webp"
     }
   ],
   "pagination": {
@@ -249,7 +257,7 @@ Example response from the API reference, abridged — real values depend on the 
     "page": 1,
     "per_page": 20,
     "total_pages": 2,
-    "total_results": 39
+    "total_results": 35
   }
 }
 ```
@@ -258,11 +266,11 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Story cards: title, url and, when the card has one, image_url. |
 | `results[].url` | string |  |
 | `results[].title` | string |  |
 | `results[].image_url` | string |  |
-| `pagination` | object |  |
+| `pagination` | object | page, per_page (cards returned), total_results, total_pages and next (null). |
 | `pagination.next` | null |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -296,7 +304,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — NOS plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — NOS plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=nos-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -312,7 +320,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/nos/article` **100**, `/v2/nos/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/nos/article` **100**, `/v2/nos/search` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=nos-scraper) for plans.
 
 ### What data does the NOS API return?
 
@@ -355,20 +363,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=nos-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=nos-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nos-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nos-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>NOS is a trademark of its respective owner. This repository is not affiliated with or endorsed by NOS. Examples are released under the MIT license.</sub>
